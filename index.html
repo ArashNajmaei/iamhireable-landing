@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Am Hireable — Your Intelligent Employment Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0B1628;
+  --navy-2:  #122036;
+  --navy-3:  #1B2E48;
+  --teal:    #00C9A7;
+  --teal-dim: rgba(0,201,167,0.12);
+  --coral:   #FF6B5B;
+  --coral-dim: rgba(255,107,91,0.12);
+  --gold:    #F2B84B;
+  --gold-dim: rgba(242,184,75,0.14);
+  --cream:   #F7FAFC;
+  --slate:   #7A90A8;
+  --slate-d: #4F6378;
+  --line:    rgba(255,255,255,0.08);
+  --line-d:  rgba(11,22,40,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Fraunces', serif; }
+
+a { color: inherit; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============ NAV ============ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 48px;
+  background: rgba(247,250,252,0.0);
+  backdrop-filter: blur(0px);
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(247,250,252,0.85);
+  backdrop-filter: blur(16px);
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--line-d);
+}
+
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.nav-logo .dot { color: var(--teal); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--slate-d);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--navy); }
+
+.nav-cta {
+  background: var(--navy);
+  color: var(--cream) !important;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: all 0.25s ease;
+}
+
+.nav-cta:hover {
+  background: var(--teal);
+  color: var(--navy) !important;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  nav { padding: 18px 24px; }
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 48px 80px;
+  position: relative;
+  background: var(--navy);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 60%;
+  height: 140%;
+  background: radial-gradient(ellipse at center, rgba(0,201,167,0.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: -15%;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(255,107,91,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.1s forwards;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--teal);
+}
+
+.hero-headline {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(48px, 8.5vw, 108px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  min-height: clamp(120px, 17vw, 220px);
+}
+
+.typed-line {
+  display: block;
+}
+
+.typed-line.line2 {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.cursor {
+  display: inline-block;
+  width: 4px;
+  height: 0.85em;
+  background: var(--teal);
+  margin-left: 6px;
+  vertical-align: -0.05em;
+  animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+.hero-sub {
+  font-size: clamp(17px, 1.6vw, 21px);
+  color: var(--slate);
+  max-width: 600px;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 2.6s forwards;
+}
+
+.hero-sub strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 2.8s forwards;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--navy);
+  padding: 17px 36px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover {
+  background: #00e8c2;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0,201,167,0.28);
+}
+
+.btn-primary svg { transition: transform 0.25s; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.hero-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--slate);
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s;
+  padding-bottom: 2px;
+}
+
+.hero-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--teal);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero footer stats */
+.hero-stats {
+  display: flex;
+  gap: 56px;
+  margin-top: 88px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 3.0s forwards;
+}
+
+.hero-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.hero-stat-num span { color: var(--teal); }
+
+.hero-stat-label {
+  font-size: 12.5px;
+  color: var(--slate);
+  max-width: 160px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 120px 24px 60px; }
+  .hero-stats { gap: 32px; margin-top: 56px; }
+}
+
+/* ============ SECTION SHARED ============ */
+section {
+  padding: 110px 48px;
+  position: relative;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 22px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--teal);
+}
+
+.eyebrow.dark::before { background: var(--coral); }
+.eyebrow.dark { color: var(--coral); }
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.section-lede {
+  font-size: 17px;
+  color: var(--slate-d);
+  max-width: 580px;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  section { padding: 72px 24px; }
+}
+
+/* ============ THE GAP (problem section) ============ */
+.gap-section {
+  background: var(--cream);
+}
+
+.gap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-top: 64px;
+  align-items: start;
+}
+
+.gap-quote {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--navy);
+  border-left: 3px solid var(--coral);
+  padding-left: 28px;
+}
+
+.gap-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.gap-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-d);
+}
+
+.gap-stat:last-child { border-bottom: none; padding-bottom: 0; }
+
+.gap-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.gap-stat-text {
+  font-size: 14.5px;
+  color: var(--slate-d);
+  line-height: 1.6;
+  padding-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .gap-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ============ THE PATH (5 stage journey) ============ */
+.path-section {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.path-section .section-lede { color: var(--slate); }
+
+.path-track {
+  margin-top: 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.path-step {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.path-step:first-child { padding-top: 0; }
+.path-step:last-child { border-bottom: none; padding-bottom: 0; }
+
+.path-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.path-num {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+  letter-spacing: 0.05em;
+}
+
+.path-line-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  margin-top: 6px;
+}
+
+.path-content h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.path-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  color: var(--slate);
+}
+
+.path-content p {
+  font-size: 15px;
+  color: var(--slate);
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+.path-content .agents {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.agent-chip {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cream);
+  background: var(--navy-3);
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 100px;
+}
+
+@media (max-width: 700px) {
+  .path-step { grid-template-columns: 1fr; gap: 14px; }
+  .path-marker { flex-direction: row; align-items: center; }
+}
+
+/* ============ FOR YOU (segments) ============ */
+.segments-section { background: var(--cream); }
+
+.segments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.seg-card {
+  background: white;
+  border: 1px solid var(--line-d);
+  border-radius: 18px;
+  padding: 40px 32px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.seg-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(11,22,40,0.08);
+  border-color: transparent;
+}
+
+.seg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.seg-card.vet::before { background: var(--teal); }
+.seg-card.ug::before { background: var(--coral); }
+.seg-card.pg::before { background: var(--navy); }
+
+.seg-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 18px;
+}
+
+.seg-card.vet .seg-tag { color: var(--teal); }
+.seg-card.ug .seg-tag { color: var(--coral); }
+
+.seg-title {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.seg-title em { font-style: italic; }
+
+.seg-desc {
+  font-size: 14.5px;
+  color: var(--slate-d);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.seg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seg-list-item {
+  font-size: 13.5px;
+  color: var(--navy);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.seg-list-item::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--slate);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .segments-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ MODULES (grouped by level) ============ */
+.modules-section { background: var(--navy); color: var(--cream); }
+.modules-section .section-lede { color: var(--slate); }
+
+.level-group {
+  margin-top: 56px;
+}
+
+.level-group:first-of-type { margin-top: 64px; }
+
+.level-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.level-pill {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+.level-group.aware .level-pill { color: var(--teal); border-color: var(--teal); background: var(--teal-dim); }
+.level-group.ready .level-pill { color: var(--coral); border-color: var(--coral); background: var(--coral-dim); }
+.level-group.hireable .level-pill { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
+
+.level-header-text {
+  font-size: 14px;
+  color: var(--slate);
+}
+
+.level-header-text strong { color: var(--cream); font-weight: 500; }
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.module-cell {
+  background: var(--navy);
+  padding: 32px 28px;
+  transition: background 0.25s;
+}
+
+.module-cell:hover {
+  background: var(--navy-3);
+}
+
+.module-index {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+}
+
+.level-group.ready .module-index { color: var(--coral); }
+.level-group.hireable .module-index { color: var(--gold); }
+
+.module-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.module-desc {
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.65;
+}
+
+/* ============ PRICING ============ */
+.pricing-section { background: var(--cream); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+  align-items: stretch;
+}
+
+.price-card {
+  background: white;
+  border: 1px solid var(--line-d);
+  border-radius: 18px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.price-card.featured {
+  background: var(--navy);
+  color: var(--cream);
+  border-color: var(--navy);
+  position: relative;
+  transform: scale(1.02);
+}
+
+.price-card.featured::before {
+  content: 'Go all the way';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 100px;
+}
+
+.price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+
+.price-card.featured .price-tag { color: var(--gold); }
+
+.price-stage {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--slate-d);
+  background: var(--line-d);
+  border-radius: 100px;
+  padding: 4px 12px;
+  margin-bottom: 18px;
+}
+
+.price-card.featured .price-stage {
+  color: var(--slate);
+  background: rgba(255,255,255,0.06);
+}
+
+.price-name {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.price-original {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--slate-d);
+  text-decoration: line-through;
+  margin-right: 8px;
+  font-family: 'Inter', sans-serif;
+}
+
+.price-card.featured .price-original { color: var(--slate); }
+
+.price-amount {
+  font-family: 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.price-amount span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--slate-d);
+  font-family: 'Inter', sans-serif;
+}
+
+.price-card.featured .price-amount span { color: var(--slate); }
+
+.price-desc {
+  font-size: 14px;
+  color: var(--slate-d);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.price-card.featured .price-desc { color: var(--slate); }
+
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+.price-list-item {
+  font-size: 13.5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.price-list-item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--teal);
+}
+
+.price-card.featured .price-list-item svg { color: var(--gold); }
+
+.price-btn {
+  text-align: center;
+  padding: 14px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  transition: all 0.25s;
+}
+
+.price-card.featured .price-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.price-btn:hover {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.price-card.featured .price-btn:hover {
+  background: #ffce6e;
+  border-color: #ffce6e;
+}
+
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card.featured { transform: none; order: -1; }
+}
+
+/* ============ FOUNDING (waitlist CTA) ============ */
+.founding-section {
+  background: linear-gradient(135deg, var(--navy) 0%, #16273F 100%);
+  color: var(--cream);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.founding-section::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0,201,167,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.founding-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.founding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--teal-dim);
+  border: 1px solid rgba(0,201,167,0.3);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 28px;
+}
+
+.founding-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse 1.6s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.75); }
+}
+
+.founding-section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.founding-section h2 em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.founding-section p {
+  font-size: 16px;
+  color: var(--slate);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.founding-form {
+  display: flex;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.founding-form input,
+.founding-form select {
+  flex: 1;
+  min-width: 180px;
+  padding: 16px 24px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05);
+  color: var(--cream);
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+
+.founding-form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300C9A7' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.founding-form select option { background: var(--navy); color: var(--cream); }
+
+.founding-form input::placeholder { color: var(--slate); }
+.founding-form input:focus,
+.founding-form select:focus { border-color: var(--teal); }
+
+.founding-form input.input-error {
+  border-color: var(--coral);
+  background: rgba(255,107,91,0.06);
+}
+
+.founding-form select:invalid { color: var(--slate); }
+
+.founding-form button {
+  padding: 16px 32px;
+  border-radius: 100px;
+  border: none;
+  background: var(--teal);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+
+.founding-form button:hover {
+  background: #00e8c2;
+  transform: translateY(-2px);
+}
+
+.founding-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.founding-note {
+  font-size: 12.5px;
+  color: var(--slate);
+  margin-top: 18px;
+}
+
+.founding-error {
+  display: none;
+  color: var(--coral);
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 14px;
+}
+
+.founding-error.show { display: block; }
+
+.founding-success {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--teal-dim);
+  border: 1px solid rgba(0,201,167,0.3);
+  border-radius: 100px;
+  padding: 16px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.founding-success.show { display: flex; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--navy);
+  color: var(--slate);
+  padding: 64px 48px 36px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.footer-logo .dot { color: var(--teal); }
+
+.footer-tagline {
+  font-size: 14px;
+  color: var(--slate);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.footer-cols {
+  display: flex;
+  gap: 64px;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 18px;
+}
+
+.footer-col a, .footer-col p {
+  display: block;
+  font-size: 13.5px;
+  color: var(--slate);
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--teal); }
+
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--slate);
+}
+
+@media (max-width: 700px) {
+  .footer-top { flex-direction: column; }
+  .footer-cols { gap: 40px; flex-wrap: wrap; }
+}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">i am <span class="dot">hireable</span></div>
+  <div class="nav-links">
+    <a href="#path">How it works</a>
+    <a href="#segments">Who it's for</a>
+    <a href="#modules">The platform</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#join" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Your intelligent employment coach</div>
+    <h1 class="hero-headline">
+      <span class="typed-line" id="typed1"></span>
+      <span class="typed-line line2" id="typed2"></span>
+    </h1>
+    <p class="hero-sub">
+      You finished the degree, the diploma, the certificate. Now comes the part nobody teaches you —
+      <strong>turning your potential into employment.</strong> From zero to hero, we coach you through every step.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">
+        Start my free career analysis
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#path" class="hero-link">See how it works</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num"><span>7</span></div>
+        <div class="hero-stat-label">coaching modules guiding you — from CV to interview</div>
+      </div>
+      <div>
+        <div class="hero-stat-num"><span>3</span></div>
+        <div class="hero-stat-label">pathways built for VET, undergraduate &amp; postgraduate graduates</div>
+      </div>
+      <div>
+        <div class="hero-stat-num"><span>1</span></div>
+        <div class="hero-stat-label">plan that turns your potential into a job offer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE GAP ============ -->
+<section class="gap-section" id="gap">
+  <div class="section-inner reveal">
+    <div class="eyebrow dark">The problem</div>
+    <h2 class="section-title">Getting the qualification was the easy part. <em>Getting hired</em> is where most people get stuck.</h2>
+
+    <div class="gap-grid">
+      <div class="gap-quote">
+        "I had the degree, the grades, even a polished CV. But I had no idea if I was actually competitive — or what was quietly working against me."
+      </div>
+      <div class="gap-stats">
+        <div class="gap-stat">
+          <div class="gap-stat-num">5.2</div>
+          <div class="gap-stat-text">months — the average time it now takes an Australian graduate to land their first role.</div>
+        </div>
+        <div class="gap-stat">
+          <div class="gap-stat-num">68%</div>
+          <div class="gap-stat-text">of graduates say they feel completely unprepared walking into an interview.</div>
+        </div>
+        <div class="gap-stat">
+          <div class="gap-stat-num">15%</div>
+          <div class="gap-stat-text">fewer graduate roles were advertised last year — meaning the bar to stand out is higher than ever.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PATH ============ -->
+<section class="path-section" id="path">
+  <div class="section-inner reveal">
+    <div class="eyebrow">How your coaching journey works</div>
+    <h2 class="section-title">Your personalised smart coach. <em>Five stages.</em> A clear path from where you are now to where you want to be.</h2>
+    <p class="section-lede">Every stage builds on the one before it. You always know what's next, and why it matters — from zero to hero.</p>
+
+    <div class="path-track">
+
+      <div class="path-step">
+        <div class="path-marker">
+          <div class="path-num">STAGE ONE</div>
+          <div class="path-line-dot"></div>
+        </div>
+        <div class="path-content">
+          <h3>Intake <span class="path-tag">Tell us where you're starting from</span></h3>
+          <p>A short, honest profile — your study level, your background, your CV, your LinkedIn, and where you actually want to go. No fluff, just the real picture.</p>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-marker">
+          <div class="path-num">STAGE TWO</div>
+          <div class="path-line-dot"></div>
+        </div>
+        <div class="path-content">
+          <h3>Assess <span class="path-tag">See yourself the way employers do</span></h3>
+          <p>Your coach scores your employability across six dimensions and builds a gap priority matrix — what's costing you interviews, ranked by what matters most.</p>
+          <div class="agents">
+            <span class="agent-chip">Employability Score</span>
+            <span class="agent-chip">Gap Priority Matrix</span>
+            <span class="agent-chip">Market Reality Check</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-marker">
+          <div class="path-num">STAGE THREE</div>
+          <div class="path-line-dot"></div>
+        </div>
+        <div class="path-content">
+          <h3>Build <span class="path-tag">Close the gaps, step by step</span></h3>
+          <p>This is where the real work happens — and where most of it gets done <em style="font-style:italic;">for</em> you. Your coach rebuilds your materials, your profile, and your plan.</p>
+          <div class="agents">
+            <span class="agent-chip">CV Rewrite</span>
+            <span class="agent-chip">LinkedIn Optimiser</span>
+            <span class="agent-chip">Personal Branding Website</span>
+            <span class="agent-chip">Cover Letter Generator</span>
+            <span class="agent-chip">Upskilling Roadmap</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-marker">
+          <div class="path-num">STAGE FOUR</div>
+          <div class="path-line-dot"></div>
+        </div>
+        <div class="path-content">
+          <h3>Launch <span class="path-tag">Walk into interviews ready</span></h3>
+          <p>Practice with a coach trained on your actual target role — get scored, get feedback, go again. No more guessing what they'll ask.</p>
+          <div class="agents">
+            <span class="agent-chip">Mock Interview Coach</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-marker">
+          <div class="path-num">STAGE FIVE</div>
+          <div class="path-line-dot"></div>
+        </div>
+        <div class="path-content">
+          <h3>Land <span class="path-tag">From ready to hired</span></h3>
+          <p>Curated job matches, application tracking, and recruiter connections — so all the work from stages one through four turns into something real.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR YOU ============ -->
+<section class="segments-section" id="segments">
+  <div class="section-inner reveal">
+    <div class="eyebrow dark">Built around where you're starting</div>
+    <h2 class="section-title">Whatever brought you here, <em style="color:var(--coral); font-style:italic;">the plan adapts to you.</em></h2>
+    <p class="section-lede">Tell us your study level once at the start. Your CV, your interview prep, your roadmap — all calibrated to it from there.</p>
+
+    <div class="segments-grid">
+      <div class="seg-card vet">
+        <div class="seg-tag">VET &amp; TAFE Graduates</div>
+        <div class="seg-title">Your skills are <em>real</em>. Let's prove it on paper.</div>
+        <div class="seg-desc">Certificate and diploma training translated into language employers recognise — practical, skills-first, and built for entry-level roles in your industry.</div>
+        <div class="seg-list">
+          <div class="seg-list-item">One-page, skills-led CV format</div>
+          <div class="seg-list-item">Entry-level interview practice</div>
+          <div class="seg-list-item">Free upskilling pathways via TAFE &amp; JobTrainer</div>
+        </div>
+      </div>
+
+      <div class="seg-card ug">
+        <div class="seg-tag">Undergraduates</div>
+        <div class="seg-title">Your degree got you here. <em>This gets you hired.</em></div>
+        <div class="seg-desc">Turn coursework, part-time jobs and internships into achievement-driven evidence that competes for graduate programs.</div>
+        <div class="seg-list">
+          <div class="seg-list-item">STAR-format experience rewrites</div>
+          <div class="seg-list-item">Competency-based interview prep</div>
+          <div class="seg-list-item">LinkedIn built for graduate recruiters</div>
+        </div>
+      </div>
+
+      <div class="seg-card pg">
+        <div class="seg-tag">Postgraduates</div>
+        <div class="seg-title">You invested in your future. <em>Make it pay.</em></div>
+        <div class="seg-desc">Position your postgraduate study as a strategic move — frame career pivots with confidence and speak the language of senior roles.</div>
+        <div class="seg-list">
+          <div class="seg-list-item">Executive narrative CV &amp; LinkedIn</div>
+          <div class="seg-list-item">Case-based &amp; leadership interview prep</div>
+          <div class="seg-list-item">Career pivot framing &amp; salary positioning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES ============ -->
+<section class="modules-section" id="modules">
+  <div class="section-inner reveal">
+    <div class="eyebrow">What's inside</div>
+    <h2 class="section-title">Nine modules. <em>Three levels.</em> Go as far as you need — from clarity to fully hireable.</h2>
+    <p class="section-lede">Start with a clear picture of where you stand. Build your professional toolkit. Then go all the way — with courses, certificates and a coach behind you the whole time.</p>
+
+    <div class="level-group aware">
+      <div class="level-header">
+        <div class="level-pill">Level 1 — Aware</div>
+        <div class="level-header-text">Discover where you really stand — <strong>free to start</strong></div>
+      </div>
+      <div class="modules-grid">
+        <div class="module-cell">
+          <div class="module-index">01</div>
+          <div class="module-name">Initial Assessment</div>
+          <div class="module-desc">A short, intelligent intake — your background, study level, CV, LinkedIn and where you want to go.</div>
+        </div>
+        <div class="module-cell">
+          <div class="module-index">02</div>
+          <div class="module-name">Profile Synthesis</div>
+          <div class="module-desc">Everything you've shared, combined into one clear picture — so nothing gets missed and nothing needs repeating.</div>
+        </div>
+        <div class="module-cell">
+          <div class="module-index">03</div>
+          <div class="module-name">Employability Score</div>
+          <div class="module-desc">An honest score across six dimensions, plus a ranked gap priority matrix — what's holding you back, and why.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-group ready">
+      <div class="level-header">
+        <div class="level-pill">Level 2 — Ready</div>
+        <div class="level-header-text">Everything in Aware, <strong>plus your professional toolkit</strong></div>
+      </div>
+      <div class="modules-grid">
+        <div class="module-cell">
+          <div class="module-index">04</div>
+          <div class="module-name">CV Rewrite Studio</div>
+          <div class="module-desc">ATS-ready, achievement-led, tailored to your target role. Download as Word or PDF, ready to send.</div>
+        </div>
+        <div class="module-cell">
+          <div class="module-index">05</div>
+          <div class="module-name">LinkedIn Optimiser</div>
+          <div class="module-desc">A rewritten headline, About section and experience — using the exact language recruiters search for.</div>
+        </div>
+        <div class="module-cell">
+          <div class="module-index">06</div>
+          <div class="module-name">Personal Branding Website</div>
+          <div class="module-desc">Your own hireable.me-style profile page — a shareable link that shows employers who you are, beyond the CV.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-group hireable">
+      <div class="level-header">
+        <div class="level-pill">Level 3 — Hireable</div>
+        <div class="level-header-text">Everything in Ready, <strong>plus the push from potential to employment — and beyond</strong></div>
+      </div>
+      <div class="modules-grid">
+        <div class="module-cell">
+          <div class="module-index">07</div>
+          <div class="module-name">Cover Letter Generator</div>
+          <div class="module-desc">Paste any job ad, get a tailored letter in under a minute — built from your real background, every time.</div>
+        </div>
+        <div class="module-cell">
+          <div class="module-index">08</div>
+          <div class="module-name">Upskilling Roadmap &amp; Certified Courses</div>
+          <div class="module-desc">Daily bootcamps, intensive 2–3 day sprints, or 14, 30, 60 and 90-day programs — curated to your gaps, complete with certificates and digital badges of completion you can add to your profile.</div>
+        </div>
+        <div class="module-cell">
+          <div class="module-index">09</div>
+          <div class="module-name">Recommendation Letters</div>
+          <div class="module-desc">Polished, personalised recommendation letters drafted from your profile and achievements — ready for a referee's signature.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing-section" id="pricing">
+  <div class="section-inner reveal">
+    <div class="eyebrow dark">Go at your own pace</div>
+    <h2 class="section-title">Not a subscription. <em style="color:var(--coral); font-style:italic;">A path you choose.</em></h2>
+    <p class="section-lede">Pick the level that matches how far you want to go. Each level includes everything before it — upgrade any time and only pay the difference.</p>
+
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-stage">Stages 1–2</div>
+        <div class="price-tag">Level 1</div>
+        <div class="price-name">Aware</div>
+        <div class="price-amount">Free</div>
+        <div class="price-desc">See yourself the way employers do. No cost, no card — just clarity on where you stand today.</div>
+        <div class="price-list">
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Initial assessment</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Profile synthesis</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Employability score &amp; gap matrix</div>
+        </div>
+        <a href="#join" class="price-btn">Start free</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-stage">+ Stage 3</div>
+        <div class="price-tag">Level 2</div>
+        <div class="price-name">Ready</div>
+        <div class="price-amount"><span class="price-original">$499</span>$299 <span>one-time</span></div>
+        <div class="price-desc">Everything in Aware, plus a complete professional toolkit — built and ready to send.</div>
+        <div class="price-list">
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Everything in Aware</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> CV Rewrite Studio</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> LinkedIn Optimiser</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Personal branding website</div>
+        </div>
+        <a href="#join" class="price-btn">Get ready</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-stage">+ Stages 4–5 &amp; beyond</div>
+        <div class="price-tag">Level 3</div>
+        <div class="price-name">Hireable</div>
+        <div class="price-amount"><span class="price-original">$799</span>$499 <span>one-time</span></div>
+        <div class="price-desc">Everything in Ready — plus the push from potential to employment, and beyond.</div>
+        <div class="price-list">
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Everything in Ready</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Unlimited cover letters</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Upskilling roadmap — bootcamps to 90-day courses, with certificates &amp; badges</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> AI-drafted recommendation letters</div>
+          <div class="price-list-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Interview coaching &amp; job matching</div>
+        </div>
+        <a href="#join" class="price-btn">Go all the way</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDING / JOIN ============ -->
+<section class="founding-section" id="join">
+  <div class="founding-inner reveal">
+    <div class="founding-badge">Founding member pricing — locked in for the first 100</div>
+    <h2>Say it. <em>Mean it.</em><br>I am hireable.</h2>
+    <p>Join the waitlist now and lock in founding pricing on Level 2 and Level 3 — before we open the doors. Help shape the platform as we build it, from potential to employment, and beyond.</p>
+
+    <form class="founding-form" id="waitlistForm">
+      <input type="text" id="waitlistName" placeholder="Your first name" required>
+      <input type="email" id="waitlistEmail" placeholder="you@email.com" required>
+      <select id="waitlistLevel" required>
+        <option value="" disabled selected>I am a...</option>
+        <option value="vet">VET / TAFE student or graduate</option>
+        <option value="undergraduate">Undergraduate student or graduate</option>
+        <option value="postgraduate">Postgraduate student or graduate</option>
+        <option value="other">Other / not sure yet</option>
+      </select>
+      <button type="submit" id="waitlistBtn">Join the waitlist</button>
+    </form>
+    <div class="founding-error" id="waitlistError">Something went wrong — please try again in a moment.</div>
+    <div class="founding-success" id="waitlistSuccess">
+      ✓ You're on the list — we'll be in touch soon.
+    </div>
+    <p class="founding-note">No spam. Just one email when we open the doors.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">i am <span class="dot">hireable</span></div>
+        <p class="footer-tagline">An intelligent employment coach for VET, undergraduate and postgraduate graduates — from potential to employment, and beyond. Built in Australia.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#path">How it works</a>
+          <a href="#segments">Who it's for</a>
+          <a href="#modules">What's included</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 I Am Hireable. A Potentora company. Sydney, Australia.</div>
+      <div>iamhireable.com.au</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== NAV SCROLL STATE =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ===== TYPEWRITER HERO =====
+const line1Text = "I am ";
+const line2Text = "hireable.";
+const el1 = document.getElementById('typed1');
+const el2 = document.getElementById('typed2');
+
+function typeText(el, text, speed, startDelay, onDone) {
+  setTimeout(() => {
+    let i = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    function step() {
+      if (i <= text.length) {
+        el.textContent = text.slice(0, i);
+        el.appendChild(cursor);
+        i++;
+        setTimeout(step, speed);
+      } else {
+        if (onDone) onDone();
+      }
+    }
+    step();
+  }, startDelay);
+}
+
+typeText(el1, line1Text, 75, 200, () => {
+  typeText(el2, line2Text, 75, 200, () => {
+    // remove cursor from line1 once line2 starts typing isn't needed;
+    // leave final cursor blinking on line2
+    const oldCursor = el1.querySelector('.cursor');
+    if (oldCursor) oldCursor.remove();
+  });
+});
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ===== WAITLIST FORM → SUPABASE =====
+// CONFIG: replace these two values with your own Supabase project credentials.
+// Find them in: Supabase Dashboard → Settings → API
+const SUPABASE_URL = 'https://wdmvfdbkxchqbsogndzm.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Tk1mZxglzamjaASl3_pBUg_vAP04det';
+
+const form = document.getElementById('waitlistForm');
+const success = document.getElementById('waitlistSuccess');
+const errorEl = document.getElementById('waitlistError');
+const btn = document.getElementById('waitlistBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorEl.classList.remove('show');
+
+  const nameInput = document.getElementById('waitlistName');
+  const emailInput = document.getElementById('waitlistEmail');
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const study_level = document.getElementById('waitlistLevel').value;
+
+  emailInput.classList.remove('input-error');
+
+  if (!name || !email || !study_level) return;
+
+  // Validate email format — covers standard cases (user@domain.tld)
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!emailPattern.test(email)) {
+    emailInput.classList.add('input-error');
+    errorEl.textContent = 'That email address doesn\'t look quite right — please check and try again.';
+    errorEl.classList.add('show');
+    emailInput.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Joining...';
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        study_level: study_level,
+        source: 'iamhireable.com.au',
+        signed_up_at: new Date().toISOString()
+      })
+    });
+
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => null);
+      // Handle duplicate email gracefully (unique constraint violation)
+      if (errBody && errBody.code === '23505') {
+        form.style.display = 'none';
+        success.textContent = "✓ You're already on the list — thanks for your interest!";
+        success.classList.add('show');
+        return;
+      }
+      throw new Error('Submission failed');
+    }
+
+    form.style.display = 'none';
+    success.classList.add('show');
+
+  } catch (err) {
+    console.error(err);
+    errorEl.textContent = 'Something went wrong — please try again in a moment.';
+    errorEl.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Join the waitlist';
+  }
+});
+</script>
+
+</body>
+</html>
